@@ -1,0 +1,25 @@
+<p>     Servisi su usluge koje implementiramo za različite entitete. Servisi se nalaze u ,,Data&rdquo; project-u.</p><p>     Servisi započinju pisanjem interface-a. Unutar interface-a se zapišu definicije svih metoda koje servis implementira. Nakon toga se kreira klasa za odabrani servis, te se implementira napisani interface. Jedan interface može imati više metoda.</p><p>Klasa <code>UserService</code>:</p><ac:structured-macro ac:name="code" ac:schema-version="1" ac:macro-id="0e2b51d6-7459-405a-838b-a873a885cc13"><ac:parameter ac:name="language">c#</ac:parameter><ac:plain-text-body><![CDATA[using Data.Models;
+using Microsoft.EntityFrameworkCore;
+
+namespace Data.Services;
+
+public interface IUserService
+{
+    Task<List<User>> GetUserRolesAsync();
+}
+
+public class UserService : IUserService
+{
+    private readonly DataContext _context;
+
+    public UserService(DataContext context)
+    {
+        _context = context;
+    }
+
+    public async Task<List<User>> GetUserRolesAsync()
+    {
+        // implementacija funkcije, ugl. fetchanje podataka iz baze
+    }
+}
+]]></ac:plain-text-body></ac:structured-macro><p>     Dodatno, servis se mora registrirati u <code>program.cs</code>:</p><ac:structured-macro ac:name="code" ac:schema-version="1" ac:macro-id="f1876682-179a-449d-8b97-d3a4461c8d7c"><ac:parameter ac:name="language">c#</ac:parameter><ac:plain-text-body><![CDATA[builder.Services.AddScoped<IUserService, UserService>();]]></ac:plain-text-body></ac:structured-macro><p />

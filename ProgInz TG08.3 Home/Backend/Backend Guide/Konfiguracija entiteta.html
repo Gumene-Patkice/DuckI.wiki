@@ -1,0 +1,14 @@
+<p>     Direktorij ,,Configuration&rdquo; može biti pronađen unutar ,,Data&rdquo; class project-a. Ovdje će se nalaziti sve klase koje će ,,manualno&rdquo; puniti bazu podacima. Inače će korisnik puniti bazu podacima pozivajući odgovarajuće rute.</p><p>Primjer klase <code>UserConfiguration</code>:</p><ac:structured-macro ac:name="code" ac:schema-version="1" ac:macro-id="d75b1de2-4756-49e2-aeb2-284fdfb891ee"><ac:parameter ac:name="language">c#</ac:parameter><ac:plain-text-body><![CDATA[public class UserConfiguration : IEntityTypeConfiguration<User>
+{
+    public void Configure(EntityTypeBuilder<User> builder)
+    {
+        builder.HasData(
+            new User { IdUser = 1, Guid = Guid.NewGuid(), Password = "password1", Mail = "user1@example.com" },
+            new User { IdUser = 2, Guid = Guid.NewGuid(), Password = "password2", Mail = "user2@example.com" },
+            new User { IdUser = 3, Guid = Guid.NewGuid(), Password = "password3", Mail = "user3@example.com" },
+            new User { IdUser = 4, Guid = Guid.NewGuid(), Password = "password4", Mail = "user4@example.com" },
+            new User { IdUser = 5, Guid = Guid.NewGuid(), Password = "password5", Mail = "user5@example.com" }
+        );
+    }
+}
+]]></ac:plain-text-body></ac:structured-macro><p>     Prvo što ovdje možemo primjetiti da klasa <code>UserConfiguration</code>nasljeđuje (implementira) sučelje <code>IEntityTypeConfiguration&lt;User&gt;</code>, parametrizirano s <code>User</code>. To je nešto što svaka klasa koja implementira nekakvu konfiguraciju opisanu u gornjem paragrafu mora imati. Klasa se parametrizira onim modelom entiteta u čiju tablicu ubacujemo podatke.</p><p>     Klasa implementira metodu u <code>public void Configure(EntityTypeBuilder&lt;User&gt; builder)</code> u kojoj definiramo instance entiteta kao npr. <code>new User { IdUser = 1, Guid = Guid.NewGuid(), Password = &quot;password1&quot;, Mail = &quot;user1@example.com&quot; }</code>.</p><p />

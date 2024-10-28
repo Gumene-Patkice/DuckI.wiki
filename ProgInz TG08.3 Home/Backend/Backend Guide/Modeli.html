@@ -1,0 +1,22 @@
+<p>     Unutar ,,Data&rdquo; class project-a možemo pronaći direktorij ,,Modeli&rdquo;. U taj ćemo direktorij spremati klase koje će modelirati potrebne tablice u samoj bazi, te koje će se koristiti u nekim drugim dijelovima backenda, kao npr. ,,<a href="https://gumenepatkice.atlassian.net/wiki/spaces/PT/pages/5439520/Services?atl_f=content-tree">Services</a>&rdquo;. Uz same modele tablice, u ovom folderu nalazi se i klasa koja nasljeđuje ,,<a href="https://gumenepatkice.atlassian.net/wiki/spaces/PT/pages/5472272/DbContext?atl_f=content-tree">DbContext</a>&rdquo;.</p><p>Primjer klase <code>User</code>:</p><ac:structured-macro ac:name="code" ac:schema-version="1" ac:macro-id="07a81961-5674-45cb-8b14-d6f432eb62ce"><ac:parameter ac:name="language">c#</ac:parameter><ac:plain-text-body><![CDATA[public class User
+{
+    [Key]
+    [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+    public long IdUser { get; set; }
+    
+    public Guid Guid { get; set; }
+
+    [Required]
+    [StringLength(1000)]
+    public string Password { get; set; }
+
+    [Required]
+    [StringLength(100)]
+    public string Mail { get; set; }
+
+    // navigational properties
+    public Student? Student { get; set; }
+    public Educator? Educator { get; set; }
+    public Administrator? Administrator { get; set; }
+    public Reviewer? Reviewer { get; set; }
+}]]></ac:plain-text-body></ac:structured-macro><p>     Klasa User definira tablicu Users unutar baze. Ona sadrži više propertyja koji se prevode u stupce tablice: <code>IdUser</code>, <code>Guid</code>, <code>Password</code>, <code>Mail</code>. Svaki od ovih propertyja bit će kasnije preslikan u odgovarajući stupac tablice. Tip podataka koji će se spremati u određenom stupcu određuje tip propertyja. Npr., long se preslikava u bigint.</p><p>     Propertyji Student, Educator, Administrator i Reviewer su navigacijski propertyji. Oni se ne preslikavaju u stupce tablice. Navigacijski propertyji služe za olakšavanja rada s podacima unutar <a href="http://ASP.NET">ASP.NET</a> Core-a. <code>?</code> na kraju svakog tipa navigacijskog propertyja označava da vrijednost tog propertyja može biti null.</p><p>     Stvari unutar uglatih zagrada direktno iznad propertyja označavaju njegovo ograničenje ili svojstvo. Npr. <code>[Key]</code> označava primarni ključ, <code>[StringLength(1000)]</code> označava ograničenje na 1000 znakova.<br /></p><p />

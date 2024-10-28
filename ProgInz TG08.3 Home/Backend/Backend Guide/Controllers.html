@@ -1,0 +1,27 @@
+<p>     Kontroleri služe za implementaciju ruta. Unutar njih ćemo pozivati metode koje implementiramo unutar servisa, te ćemo slati http response.</p><p>     Mi ćemo kontrolere odvajati slično kao i <ac:link><ri:page ri:content-title="Services" ri:version-at-save="5" /><ac:link-body>servise</ac:link-body></ac:link>, po entitetima, ali uz par iznimaka po potrebi.</p><p>Klasa <code>UserController</code>:</p><ac:structured-macro ac:name="code" ac:schema-version="1" ac:macro-id="bbb5b3f7-95d7-41eb-9f63-76a365527f61"><ac:parameter ac:name="language">c#</ac:parameter><ac:plain-text-body><![CDATA[using Data.Dto;
+using Data.Helpers;
+using Data.Services;
+using Microsoft.AspNetCore.Mvc;
+
+namespace DuckI.Server.Controllers;
+
+[ApiController]
+[Route("api/users")]
+public class UserController : ControllerBase
+{
+    private readonly IUserService _userRoleService;
+
+    public UserController(IUserService userRoleService)
+    {
+        _userRoleService = userRoleService;
+    }
+
+    //[HttpGet("[action]")]  <-- almost the same
+    [HttpGet("displayroles")]
+    public async Task<IActionResult> DisplayRoles()
+    {
+        var users = // pozovi funkciju servisa
+        var userRoles = // koristi dto
+        return Ok(userRoles); // vrati http response
+    }
+}]]></ac:plain-text-body></ac:structured-macro><p>     Na početku se mogu primjetiti dva dekoratora, <code>[ApiController]</code> i <code>[Route(&quot;api/users&quot;)]</code>. Oni označavaju kontroler i default rutu za kontroler. Svaka metoda također mora biti dekorirana, kao npr. <code>[HttpGet(&quot;displayroles&quot;)]</code>. ,,displayroles&rdquo; će ići na kraj api/users/ rute, ako se želi pozvati funkcija DisplayRoles. Dekoratori određuju rutu koja se koristi za poziv svake od funkcija.</p><p>     Svaki kontroler sadrži člana koji je referenca na objekt prikladnog servisa.</p><p />
