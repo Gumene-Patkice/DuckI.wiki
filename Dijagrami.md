@@ -1,6 +1,6 @@
 # **Dijagram obrazaca uporabe**
 
-![Untitled](https://github.com/user-attachments/assets/64e84018-e846-4dd7-91f9-2192917fb0e0)
+![image](https://github.com/user-attachments/assets/6d8f3dce-f534-4f74-89c1-7f7b595aad5a)
 
 # **Sekvencijski dijagrami**
 
