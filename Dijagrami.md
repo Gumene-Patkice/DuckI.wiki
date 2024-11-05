@@ -10,7 +10,7 @@
 
 ### Upload materijala
 
-![image](https://github.com/user-attachments/assets/43c72114-3682-4db2-ba9a-9d3ee733aa3e)
+![image](https://github.com/user-attachments/assets/9f374643-3b7b-4cea-ba5e-135426d787e3)
 
 ### Brisanje materijala
 
