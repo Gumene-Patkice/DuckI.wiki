@@ -10,15 +10,11 @@
 
 ### Upload materijala
 
-![Untitled](https://github.com/user-attachments/assets/ac547d40-0ee4-4fba-a21a-f623f7efb8d5)
-
-### Dohvaćivanje materijala
-
-![Untitled](https://github.com/user-attachments/assets/9bb6decc-d135-4b17-9b31-e305b89418da)
+![image](https://github.com/user-attachments/assets/43c72114-3682-4db2-ba9a-9d3ee733aa3e)
 
 ### Brisanje materijala
 
-![Untitled](https://github.com/user-attachments/assets/31c96496-e6ca-4e1b-be35-dfbaaa76fe9e)
+![image](https://github.com/user-attachments/assets/2c1404b5-dd9b-490a-b686-bf5aed59b80b)
 
 ### Kreiranje zadataka
 
@@ -26,15 +22,11 @@
 
 ### Upload kalendara
 
-![Untitled](https://github.com/user-attachments/assets/f181cd24-ad09-400c-8b14-f2f74a3810fb)
-
-### Dohvaćivanje kalendara
-
-![Untitled](https://github.com/user-attachments/assets/61d91545-fc9c-4fea-8b64-490564e082ba)
+![image](https://github.com/user-attachments/assets/fadaa7f8-40ec-4e66-98a1-d65b67a7d21a)
 
 ### Sustav recenzija
 
-![Untitled-1](https://github.com/user-attachments/assets/527b51e4-509d-4a33-a2a3-5346b4b1b733)
+![image](https://github.com/user-attachments/assets/71dc1c5c-b606-4a50-8403-f981f7212cdb)
 
 ### Odobravanje edukatora
 
